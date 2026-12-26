@@ -23,7 +23,7 @@ Commands below were run in a sandbox with Python 3.13. Plots were drawn with `MP
 | `keras_cnn_example.py` | `python3 keras_cnn_example.py` | internet on first run (MNIST download), TensorFlow, Keras | Trains a small CNN for 10 epochs. Verified with TensorFlow 2.22 and Keras 3.16 using random stand-in data, not the real MNIST download. |
 | `Gs.py` | `python3 Gs.py` | internet (downloads iris.csv from GitHub) | Compares six classifiers on iris. Verified offline with scikit-learn's bundled iris data. |
 | `cnn_keras.py` | `python3 cnn_keras.py` | internet (same download as Gs.py) | Identical copy of `Gs.py`. It is not a CNN. |
-| `crawler.py` | `python3 crawler.py` | internet, requests, beautifulsoup4 | Not run against the live site. The selector `find_all("Clean Carfax")` looks for a tag with that name, so it is probably not what was intended. Check it against the page. |
+| `crawler.py` | `python3 crawler.py` | internet, requests, beautifulsoup4 | Lists each vehicle link (name and full URL) in the inventory block. Tested on a sample page; not run against the live site, whose layout may have changed. |
 | `spider.py` | `scrapy runspider spider.py` | internet, scrapy | Crawls blog.scrapinghub.com. `python3 spider.py` only prints `blogspider` (checked with a stub scrapy module). The crawl itself was not run. |
 | `regressionmodelex.py` | `python3 regressionmodelex.py` | internet (statsmodels downloads the Guerry dataset) | Prints an OLS summary. Not run. |
 

@@ -1,3 +1,5 @@
+from urllib.parse import urljoin
+
 import requests
 from bs4 import BeautifulSoup
 
@@ -9,11 +11,11 @@ car_inventory = soup.find(class_='inventory-item_description_inner js-descriptio
 if car_inventory is None:
     raise SystemExit("Inventory block not found on the page (the site layout may have changed)")
 
-car_inventory_list = car_inventory.find_all("Clean Carfax")
+car_inventory_list = car_inventory.find_all("a", href=True)
 
 
 for cars in car_inventory_list:
-    names = cars.contents[0]
-    links = 'https://www.evomotorsusa.com/buy-cars-in-seffner-fl' + cars.get('href')
+    names = cars.get_text(strip=True)
+    links = urljoin(page.url, cars['href'])
     print(names)
     print(links)
