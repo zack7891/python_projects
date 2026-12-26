@@ -1,7 +1,6 @@
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
-import seaborn as sns
 from sklearn.cluster import KMeans
 from sklearn import metrics
 
@@ -39,16 +38,19 @@ plt.xlabel('Year')
 plt.ylabel('Wins')
 
 g.show()
+# numeric team stats used for clustering (these columns have no missing values)
+data_attributes = df[['RS', 'RA', 'OBP', 'SLG', 'BA']]
+
 s_score_dict ={}
 for i in range(2,11):
     km = KMeans(n_clusters=i, random_state=1)
     l = km.fit_predict(data_attributes)
-    s_s = metrics.silhouette_score(data_attributes, 1)
+    s_s = metrics.silhouette_score(data_attributes, l)
     s_score_dict[i] = [s_s]
 
 print(s_score_dict)
 
-kmeans_model = Kmeans(n_clusters=6, random_state=1)
+kmeans_model = KMeans(n_clusters=6, random_state=1)
 distances = kmeans_model.fit_transform(data_attributes)
 
 labels = kmeans_model.labels_

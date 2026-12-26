@@ -6,7 +6,7 @@ from tkinter import ttk
 from tkinter.messagebox import showinfo
 
 state_list = ["Alabama", "Alaska", "Arizona", "Arkansas", "California", "Colorado", "Connecticut", "Delaware",
-                "Washinton,DC", "Florida", "Georgia", "Hawaii", "Idaho", "Illinois", "Indiana", "Iowa", "Kansas", 
+                "Washington,DC", "Florida", "Georgia", "Hawaii", "Idaho", "Illinois", "Indiana", "Iowa", "Kansas", 
                 "Kentucky", "Louisiana", "Maine", "Maryland", "Massachusetts", "Michigan", "Minnesota", "Mississippi", 
                 "Missouri", "Montana", "Nebraska", "Nevada", "New Hampshire", "New Jersey", "New Mexico", "New York", 
                 "North Carolina", "North Dakota", "Ohio", "Oklahoma", "Oregon", "Pennsylvania", "Rhode Island", "South Carolina",
@@ -14,7 +14,7 @@ state_list = ["Alabama", "Alaska", "Arizona", "Arkansas", "California", "Colorad
                 "Wyoming"]
 
 rand_state = random.choice(state_list)
-my_text = ("The State you should visit is", rand_state)
+my_text = "The State you should visit is " + rand_state
 
 def popup_bonus():
     win = tk.Toplevel()

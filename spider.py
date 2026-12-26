@@ -11,4 +11,4 @@ class BlogSpider(scrapy.Spider):
         for next_page in response.css('a.next-posts-link'):
             yield response.follow(next_page, self.parse)
 
-print(name)
+print(BlogSpider.name)
